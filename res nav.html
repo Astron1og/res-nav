@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar </title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            height: 60px;
+            background: #1a1a2e; 
+            color: white;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        #menu-btn {
+            display: none;
+        }
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: none; 
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background: #1a1a2e;
+            flex-direction: column;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 15px;
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        #menu-btn:checked ~ .nav-links {
+            display: flex;
+        }
+        #menu-btn:checked ~ .hamburger span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        #menu-btn:checked ~ .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+        #menu-btn:checked ~ .hamburger span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        @media (min-width: 768px) {
+            .hamburger {
+                display: none; 
+            }
+
+            .nav-links {
+                display: flex !important; 
+                position: static;         
+                flex-direction: row;      
+                width: auto;
+                border: none;
+            }
+
+            .nav-links li a {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">SPARKH</a>
+
+        <input type="checkbox" id="menu-btn">
+
+        <label for="menu-btn" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div style="padding: 20px;">
+        <h2>Responsive Navbar Test</h2>
+        <p>Resize your browser window or use Chrome DevTools to see the hamburger menu appear below 768px.</p>
+    </div>
+
+</body>
+</html>
